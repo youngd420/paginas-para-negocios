@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Código QR para imprimir</title>
+<!-- Uso: qr.html?n=carpeta-del-negocio  (ej. qr.html?n=soda-la-esquina) -->
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f1410; background: #f4efe9; }
+  .tools { max-width: 900px; margin: 0 auto; padding: 16px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .tools button { border: 0; border-radius: 10px; padding: 10px 18px; background: #1f1410; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .hoja { display: grid; grid-template-columns: 1fr 1fr; gap: 0; max-width: 900px; margin: 0 auto 30px; background: #fff; }
+  .card { border: 1px dashed #cdbfb5; padding: 34px 26px; text-align: center; break-inside: avoid; }
+  .card h1 { margin: 0; font-size: 1.6rem; line-height: 1.15; color: var(--c); }
+  .card .big { font-size: 1.25rem; font-weight: 800; margin: 14px 0 4px; }
+  .card p { margin: 0; color: #6b5a52; }
+  .qr { width: 220px; height: 220px; margin: 18px auto; }
+  .qr svg { width: 100%; height: 100%; }
+  .card .url { font-size: .8rem; color: #6b5a52; word-break: break-all; margin-top: 10px; }
+  .pasos { display: flex; justify-content: center; gap: 16px; margin-top: 12px; font-size: .88rem; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .hoja { max-width: none; margin: 0; }
+    @page { size: letter; margin: 10mm; }
+  }
+</style>
+</head>
+<body>
+<div class="tools">
+  <span id="info">Cargando…</span>
+  <button type="button" onclick="print()">Imprimir (4 por hoja)</button>
+</div>
+<div class="hoja" id="hoja"></div>
+<script>
+(() => {
+  const n = (new URLSearchParams(location.search).get('n') || '').replace(/[^a-z0-9-]/gi, '');
+  if (!n) { document.getElementById('info').textContent = 'Falta el negocio: agregue ?n=nombre-de-la-carpeta a la dirección.'; return; }
+  const s = document.createElement('script');
+  s.src = n + '/datos.js';
+  s.onerror = () => { document.getElementById('info').textContent = 'No encontré el negocio "' + n + '".'; };
+  s.onload = () => {
+    const N = window.NEGOCIO, url = new URL(n + '/', location.href).href;
+    document.title = 'QR · ' + N.nombre;
+    document.body.style.setProperty('--c', N.color || '#c2410c');
+    const q = qrcode(0, 'M'); q.addData(url); q.make();
+    const svg = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const card = `<div class="card"><h1>${esc(N.nombre)}</h1><div class="big">Vea el menú y pida por WhatsApp</div><p>Escanee con la cámara de su celular</p><div class="qr">${svg}</div><div class="pasos"><span>1. Escanee</span><span>2. Elija</span><span>3. Envíe</span></div><div class="url">${esc(url)}</div></div>`;
+    document.getElementById('hoja').innerHTML = card.repeat(4);
+    document.getElementById('info').textContent = 'Código QR de ' + N.nombre + '. Recorte las 4 tarjetas y póngalas en las mesas o el mostrador.';
+  };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

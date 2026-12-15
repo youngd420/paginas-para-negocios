@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Menú y pedidos</title>
+<meta name="description" content="Vea el menú y haga su pedido por WhatsApp.">
+<link rel="stylesheet" href="../menu.css">
+<script src="datos.js"></script>
+</head>
+<body>
+<div class="demo" id="demo" hidden>Demostración: el pedido no se envía, solo le mostramos cómo le llegaría al negocio.</div>
+<header class="top"><div class="wrap">
+  <h1 id="nombre"></h1>
+  <p id="lema"></p>
+  <div class="meta" id="meta"></div>
+</div></header>
+<div class="bar"><div class="wrap">
+  <input class="search" id="q" type="search" placeholder="Buscar en el menú…" aria-label="Buscar en el menú">
+  <div class="chips" id="chips"></div>
+</div></div>
+<main id="lista"></main>
+<p class="foot">Pedidos por WhatsApp · <a href="../../">Hecho por Roger</a></p>
+
+<div class="cart" id="cart" hidden><button type="button"><span id="cart-t"></span><span>Hacer pedido →</span></button></div>
+
+<dialog id="pedido"><div class="sheet">
+  <h3>Su pedido <button class="x" id="cerrar" type="button" aria-label="Cerrar">×</button></h3>
+  <div class="lines" id="lines"></div>
+  <div class="tot" id="tot"></div>
+  <label for="nom">Su nombre</label>
+  <input id="nom" autocomplete="name">
+  <label>¿Cómo lo quiere?</label>
+  <div class="seg" id="seg-entrega"></div>
+  <p class="note" id="zona"></p>
+  <div id="dir-box" hidden>
+    <label for="dir">Dirección de entrega</label>
+    <textarea id="dir" rows="2" placeholder="Ej.: 100 m norte de la iglesia, casa verde"></textarea>
+  </div>
+  <p class="err" id="min"></p>
+  <label>Forma de pago</label>
+  <div class="seg" id="seg-pago"></div>
+  <label for="notas">Notas (opcional)</label>
+  <input id="notas" placeholder="Ej.: sin cebolla, la carne bien cocida">
+  <p class="err" id="err"></p>
+  <button class="go" id="enviar" type="button">Enviar pedido por WhatsApp</button>
+</div></dialog>
+
+<dialog id="vista"><div class="sheet">
+  <h3>Así le llega al negocio <button class="x" id="vista-cerrar" type="button" aria-label="Cerrar">×</button></h3>
+  <pre class="msg" id="msg"></pre>
+  <p class="note">En la página real, este mensaje se abre en WhatsApp listo para enviar al número del negocio.</p>
+  <button class="go" id="vaciar" type="button">Empezar otro pedido</button>
+</div></dialog>
+
+<script src="../menu.js"></script>
+</body>
+</html>
